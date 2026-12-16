@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #050505;
+            color: #f3e9d2;
+            font-family: 'Playfair Display', Georgia, serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Floating Music Button */
+        .music-pill {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+            background: rgba(243, 233, 210, 0.12);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(243, 233, 210, 0.25);
+            color: #f3e9d2;
+            padding: 10px 16px;
+            border-radius: 999px;
+            font-family: 'Playfair Display', serif;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .music-pill:hover {
+            background: rgba(243, 233, 210, 0.22);
+            transform: scale(1.04);
+        }
+
+        /* SECTION 1: HERO + CD */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .typing-title {
+            font-size: clamp(2.6rem, 7vw, 4.5rem);
+            font-weight: 700;
+            line-height: 1.05;
+            letter-spacing: -1px;
+            min-height: 2.2em;
+            margin-bottom: 36px;
+            white-space: pre-line;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            height: 0.9em;
+            background: #f3e9d2;
+            margin-left: 4px;
+            vertical-align: middle;
+            animation: blink 0.8s infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            50% {
+                opacity: 1;
+            }
+
+            51%,
+            100% {
+                opacity: 0;
+            }
+        }
+
+        /* Retro CD Jewel Case */
+        .cd-stage {
+            position: relative;
+            width: 300px;
+            height: 240px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .jewel-case {
+            position: relative;
+            width: 215px;
+            height: 205px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03));
+            border: 2px solid rgba(255, 255, 255, 0.28);
+            border-radius: 6px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), inset 0 0 18px rgba(255, 255, 255, 0.08);
+            transform: translateX(-28px);
+            overflow: hidden;
+        }
+
+        .jewel-spine {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 18px;
+            height: 100%;
+            background: repeating-linear-gradient(to bottom,
+                    rgba(255, 255, 255, 0.2),
+                    rgba(255, 255, 255, 0.2) 2px,
+                    transparent 2px,
+                    transparent 5px);
+            border-right: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .case-art {
+            position: absolute;
+            inset: 8px 8px 8px 22px;
+            background: radial-gradient(circle at 60% 40%, #c87a28, #5c2a0d 65%, #1c0c04);
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mini-polaroid {
+            position: absolute;
+            bottom: 12px;
+            left: 10px;
+            width: 72px;
+            background: #fff;
+            padding: 4px 4px 14px;
+            transform: rotate(-12deg);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.6);
+            z-index: 2;
+        }
+
+        .mini-polaroid img {
+            width: 100%;
+            height: 62px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .cd-disc {
+            position: absolute;
+            right: 10px;
+            bottom: -8px;
+            width: 195px;
+            height: 195px;
+            border-radius: 50%;
+            background:
+                radial-gradient(circle at center, #050505 0 18%, rgba(255, 255, 255, 0.4) 18% 23%, transparent 23%),
+                conic-gradient(from 0deg, #e7cfa3, #f7e6c4, #d9b882, #f5e2ba, #e7cfa3);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.75);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3;
+            animation: spin 8s linear infinite;
+            animation-play-state: paused;
+        }
+
+        .cd-disc.playing {
+            animation-play-state: running;
+        }
+
+        .cd-label {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            font-family: 'Courier New', monospace;
+            color: #2b1d0e;
+            font-weight: bold;
+            font-size: 0.72rem;
+        }
+
+        .cd-label span:nth-child(1) {
+            position: absolute;
+            top: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            letter-spacing: 2px;
+        }
+
+        .cd-label span:nth-child(2) {
+            position: absolute;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Caveat', cursive;
+            font-size: 1rem;
+        }
+
+        .cd-hint {
+            margin-top: 28px;
+            font-size: 0.85rem;
+            opacity: 0.65;
+            letter-spacing: 1px;
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* SECTION 2: 6-PHOTO NUMBERED GRID (3x2) */
+        .grid-section {
+            max-width: 1050px;
+            margin: 60px auto 120px;
+            padding: 0 20px;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px 18px;
+        }
+
+        .grid-item {
+            text-align: center;
+        }
+
+        .grid-item img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            display: block;
+            border-radius: 3px;
+            transition: transform 0.35s ease;
+        }
+
+        .grid-item img:hover {
+            transform: scale(1.03);
+        }
+
+        .grid-num {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #d6cbb5;
+            letter-spacing: 1px;
+        }
+
+        /* SECTION 3: FINAL POLAROID & LETTER */
+        .finale-section {
+            max-width: 820px;
+            margin: 100px auto 140px;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 56px;
+            flex-wrap: wrap;
+        }
+
+        .big-polaroid {
+            width: 280px;
+            background: #f7f3e8;
+            padding: 16px 16px 54px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.8);
+            transform: rotate(-4deg);
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .big-polaroid img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            display: block;
+        }
+
+        .tape {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%) rotate(2deg);
+            width: 85px;
+            height: 24px;
+            background: rgba(243, 233, 210, 0.35);
+            backdrop-filter: blur(2px);
+        }
+
+        .letter-box {
+            max-width: 360px;
+            font-family: 'Caveat', cursive;
+            font-size: 1.85rem;
+            line-height: 1.45;
+            color: #f3e9d2;
+        }
+
+        /* Scroll Fade Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 700px) {
+            .photo-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .finale-section {
+                gap: 36px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <audio id="bgMusic" src="song.mp3" loop></audio>
+
+    <button class="music-pill" id="musicBtn" onclick="toggleMusic()">
+        <span id="musicIcon">▶</span>
+        <span id="musicText">Play Song</span>
+    </button>
+
+    <section class="hero">
+        <h1 class="typing-title"><span id="typedText"></span><span class="cursor"></span></h1>
+
+        <div class="cd-stage" onclick="toggleMusic()" title="Click to play/pause music">
+            <div class="jewel-case">
+                <div class="jewel-spine"></div>
+                <div class="case-art">
+                    <div class="mini-polaroid">
+                        <img src="cd-photo.jpg" alt="Memory" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="cd-disc" id="cdDisc">
+                <div class="cd-label">
+                    <span>CD-R 700MB</span>
+                    <span>coming up roses</span>
+                </div>
+            </div>
+        </div>
+
+        <p class="cd-hint">tap the cd to play music ↓</p>
+    </section>
+
+    <section class="grid-section reveal">
+        <div class="photo-grid">
+            <div class="grid-item"><img src="photo1.jpg" alt="Memory 1">
+                <div class="grid-num">(1)</div>
+            </div>
+            <div class="grid-item"><img src="photo2.jpg" alt="Memory 2">
+                <div class="grid-num">(2)</div>
+            </div>
+            <div class="grid-item"><img src="photo3.jpg" alt="Memory 3">
+                <div class="grid-num">(3)</div>
+            </div>
+            <div class="grid-item"><img src="photo4.jpg" alt="Memory 4">
+                <div class="grid-num">(4)</div>
+            </div>
+            <div class="grid-item"><img src="photo5.jpg" alt="Memory 5">
+                <div class="grid-num">(5)</div>
+            </div>
+            <div class="grid-item"><img src="photo6.jpg" alt="Memory 6">
+                <div class="grid-num">(6)</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="finale-section reveal">
+        <div class="big-polaroid">
+            <div class="tape"></div>
+            <img src="polaroid.jpg" alt="Final Polaroid" />
+        </div>
+
+        <div class="letter-box">
+            Happy Birthday Bangaram. You make my world brighter just by being in it. I love you soo muchh and im really
+            sorry i could'nt be there for your birthday or give you a physical card.
+        </div>
+    </section>
+
+    <script>
+        const message = "happy\nbirthday";
+        const typedEl = document.getElementById("typedText");
+        let i = 0;
+
+        function typeWriter() {
+            if (i < message.length) {
+                typedEl.textContent += message.charAt(i);
+                i++;
+                setTimeout(typeWriter, 130);
+            }
+        }
+        window.addEventListener("load", typeWriter);
+
+        const audio = document.getElementById("bgMusic");
+        const cdDisc = document.getElementById("cdDisc");
+        const musicIcon = document.getElementById("musicIcon");
+        const musicText = document.getElementById("musicText");
+
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play();
+                cdDisc.classList.add("playing");
+                musicIcon.textContent = "❚❚";
+                musicText.textContent = "Pause";
+            } else {
+                audio.pause();
+                cdDisc.classList.remove("playing");
+                musicIcon.textContent = "▶";
+                musicText.textContent = "Play Song";
+            }
+        }
+
+        const reveals = document.querySelectorAll(".reveal");
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                }
+            });
+        }, { threshold: 0.15 });
+
+        reveals.forEach(el => observer.observe(el));
+    </script>
+</body>
+
+</html>
